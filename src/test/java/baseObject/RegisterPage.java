@@ -36,7 +36,20 @@ public class RegisterPage extends BasePage {
     @FindBy(xpath = "//input[@name=\"agree\"]")
     WebElement privacyPolicyCheckBox;
 
+    @FindBy(xpath = "//input[@value=\"Continue\"]")
+    WebElement btnContinue;
+
+    @FindBy(xpath = "//h1[normalize-space()='Your Account Has Been Created!']")
+    WebElement confirmMessage;
+
     public void setFirstName(String firstName) {
         this.firstName.sendKeys(firstName);
+    }
+
+    public void confirmButtonClick(){
+        btnContinue.click();
+    }
+    public void clickPrivacyPolicyCheckBox(){
+        privacyPolicyCheckBox.click();
     }
 }

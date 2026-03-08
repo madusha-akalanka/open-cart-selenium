@@ -7,13 +7,16 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
+import org.testng.Assert;
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
+import testBase.BaseClass;
 
 import java.time.Duration;
 
 public class TC_001_AccountRegistration {
+
 
     WebDriver driver = new ChromeDriver();
     RegisterPage registerPage = new RegisterPage(driver);
@@ -45,14 +48,19 @@ public class TC_001_AccountRegistration {
         homePage.clickRegisterButton();
 
 
-        registerPage.setFirstName(randomString());
-        registerPage.getLastName().sendKeys(randomString());
+        registerPage.setFirstName(randomString().toUpperCase());
+        registerPage.getLastName().sendKeys(randomString().toUpperCase());
         registerPage.getEmail().sendKeys(alphaNumeric());
         registerPage.getTelePhone().sendKeys(randomNumber());
 
         String password = randomString() + randomNumber();
         registerPage.getPassword().sendKeys(password);
         registerPage.getReTypePassword().sendKeys(password);
+        registerPage.clickPrivacyPolicyCheckBox();
+        registerPage.confirmButtonClick();
+
+        String confirmMessage = registerPage.getConfirmMessage().getText();
+        Assert.assertEquals(confirmMessage, "Your Account Has Been Created!");
 
 
     }
@@ -63,12 +71,12 @@ public class TC_001_AccountRegistration {
     }
 
     public String randomNumber() {
-        return RandomStringUtils.randomAlphanumeric(10);
+        return RandomStringUtils.randomNumeric(10);
     }
 
     public String alphaNumeric() {
         String number = RandomStringUtils.randomNumeric(3);
         String alphabetics = RandomStringUtils.randomAlphabetic(4);
-        return (number + alphabetics + "@yopmail.com");
+        return (alphabetics + number + "@yopmail.com");
     }
 }
