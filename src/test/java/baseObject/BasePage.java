@@ -5,7 +5,7 @@ import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 public class BasePage {
-//    https://demo.opencart.com/en-gb?route=account/register
+//    https://tutorialsninja.com/demo/index.php?route=account/register
     WebDriver driver;
 
     public BasePage(WebDriver driver) {

@@ -4,11 +4,11 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
-public class HomPage {
+public class HomePage extends BasePage {
 
 
     @FindBy(xpath = "//span[normalize-space()=\"My Account\"]")
-    WebElement lnkMyAccount;
+   public WebElement lnkMyAccount;
 
     @FindBy(xpath = "//a[normalize-space()=\"Register\"]")
     WebElement lnkRegister;
@@ -16,16 +16,20 @@ public class HomPage {
     @FindBy(xpath = "//a[normalize-space()=\"Login\"]")
     WebElement lnkLogin;
 
+    public HomePage(WebDriver driver) {
+        super(driver);
+    }
 
-    void myAccountNavigation() {
+
+    public void myAccountNavigation() {
         lnkMyAccount.click();
     }
 
-    void clickRegisterButton() {
+    public void clickRegisterButton() {
         lnkRegister.click();
     }
 
-    void clickLoginButton() {
+    public void clickLoginButton() {
         lnkLogin.click();
     }
 
