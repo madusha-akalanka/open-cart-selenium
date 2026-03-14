@@ -1,20 +1,12 @@
 package testCases;
 
-import baseObject.BasePage;
-import baseObject.HomePage;
+
 import baseObject.RegisterPage;
 import org.apache.commons.lang3.RandomStringUtils;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.chrome.ChromeDriver;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
-import org.testng.annotations.AfterClass;
-import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 import testBase.BaseClass;
 
-import java.time.Duration;
 
 public class TC_001_AccountRegistration extends BaseClass {
 
@@ -24,23 +16,41 @@ public class TC_001_AccountRegistration extends BaseClass {
 
     @Test
     void verifyAccountRegistration() {
-        registerPage = new RegisterPage(driver);
-        homePage.myAccountNavigation();
-        homePage.clickRegisterButton();
 
-        registerPage.setFirstName(randomString().toUpperCase());
-        registerPage.getLastName().sendKeys(randomString().toUpperCase());
-        registerPage.getEmail().sendKeys(alphaNumeric());
-        registerPage.getTelePhone().sendKeys(randomNumber());
+        try {
 
-        String password = randomString() + randomNumber();
-        registerPage.getPassword().sendKeys(password);
-        registerPage.getReTypePassword().sendKeys(password);
-        registerPage.clickPrivacyPolicyCheckBox();
-        registerPage.confirmButtonClick();
+            logger.info("*******Starting TC_001_AccountRegistration Test *******");
+            homePage.myAccountNavigation();
+            logger.info("Click on the My Account Navigation");
+            homePage.clickRegisterButton();
+            logger.info("Click on the Register from Drop drown");
+            registerPage = new RegisterPage(driver);
+            logger.info("Providing User Details");
+            registerPage.setFirstName(randomString().toUpperCase());
+            registerPage.getLastName().sendKeys(randomString().toUpperCase());
+            registerPage.getEmail().sendKeys(alphaNumeric());
+            registerPage.getTelePhone().sendKeys(randomNumber());
 
-        String confirmMessage = registerPage.getConfirmMessage().getText();
-        Assert.assertEquals(confirmMessage, "Your Account Has Been Created!");
+
+            String password = randomString() + randomNumber();
+            registerPage.getPassword().sendKeys(password);
+            registerPage.getReTypePassword().sendKeys(password);
+
+            logger.info("Click on the Privacy Policy Check Box");
+            registerPage.clickPrivacyPolicyCheckBox();
+            logger.info("Click on the Confirm Button");
+            registerPage.confirmButtonClick();
+
+            logger.info("Validating the Expected Message");
+            String confirmMessage = registerPage.getConfirmMessage().getText();
+            Assert.assertEquals(confirmMessage, "Your Account Has Been Created!");
+
+        }catch (Exception e){
+            logger.error("Test Failed");
+            logger.debug("debug Logs");
+            Assert.fail();
+        }
+        logger.info("*******Ending TC_001_AccountRegistration Test *******");
 
 
     }

@@ -1,0 +1,28 @@
+2026-03-14 16:31:41 [main] INFO  testCases.TC_001_AccountRegistration - Click on the Privacy Policy Check Box
+2026-03-14 16:31:41 [main] INFO  testCases.TC_001_AccountRegistration - Click on the Confirm Button
+2026-03-14 16:31:41 [main] INFO  testCases.TC_001_AccountRegistration - Validating the Expected Message
+2026-03-14 16:31:42 [main] INFO  testCases.TC_001_AccountRegistration - *******Ending TC_001_AccountRegistration Test *******
+2026-03-14 16:32:43 INFO  TC_001_AccountRegistration:22 - *******Starting TC_001_AccountRegistration Test *******
+2026-03-14 16:32:43 INFO  TC_001_AccountRegistration:24 - Click on the My Account Navigation
+2026-03-14 16:32:44 INFO  TC_001_AccountRegistration:26 - Click on the Register from Drop drown
+2026-03-14 16:32:44 INFO  TC_001_AccountRegistration:28 - Providing User Details
+2026-03-14 16:32:44 INFO  TC_001_AccountRegistration:39 - Click on the Privacy Policy Check Box
+2026-03-14 16:32:44 INFO  TC_001_AccountRegistration:41 - Click on the Confirm Button
+2026-03-14 16:32:44 INFO  TC_001_AccountRegistration:44 - Validating the Expected Message
+2026-03-14 16:32:45 INFO  TC_001_AccountRegistration:53 - *******Ending TC_001_AccountRegistration Test *******
+2026-03-14 16:32:59 INFO  TC_001_AccountRegistration:22 - *******Starting TC_001_AccountRegistration Test *******
+2026-03-14 16:32:59 INFO  TC_001_AccountRegistration:24 - Click on the My Account Navigation
+2026-03-14 16:32:59 INFO  TC_001_AccountRegistration:26 - Click on the Register from Drop drown
+2026-03-14 16:32:59 INFO  TC_001_AccountRegistration:28 - Providing User Details
+2026-03-14 16:33:00 INFO  TC_001_AccountRegistration:39 - Click on the Privacy Policy Check Box
+2026-03-14 16:33:00 INFO  TC_001_AccountRegistration:41 - Click on the Confirm Button
+2026-03-14 16:33:00 INFO  TC_001_AccountRegistration:44 - Validating the Expected Message
+2026-03-14 16:33:01 INFO  TC_001_AccountRegistration:53 - *******Ending TC_001_AccountRegistration Test *******
+2026-03-14 16:33:13 INFO  TC_001_AccountRegistration:22 - *******Starting TC_001_AccountRegistration Test *******
+2026-03-14 16:33:14 INFO  TC_001_AccountRegistration:24 - Click on the My Account Navigation
+2026-03-14 16:33:14 INFO  TC_001_AccountRegistration:26 - Click on the Register from Drop drown
+2026-03-14 16:33:14 INFO  TC_001_AccountRegistration:28 - Providing User Details
+2026-03-14 16:33:15 INFO  TC_001_AccountRegistration:39 - Click on the Privacy Policy Check Box
+2026-03-14 16:33:15 INFO  TC_001_AccountRegistration:41 - Click on the Confirm Button
+2026-03-14 16:33:16 INFO  TC_001_AccountRegistration:44 - Validating the Expected Message
+2026-03-14 16:33:16 INFO  TC_001_AccountRegistration:53 - *******Ending TC_001_AccountRegistration Test *******
