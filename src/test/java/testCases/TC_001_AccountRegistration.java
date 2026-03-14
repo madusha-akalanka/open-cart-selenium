@@ -1,5 +1,6 @@
 package testCases;
 
+import baseObject.BasePage;
 import baseObject.HomePage;
 import baseObject.RegisterPage;
 import org.apache.commons.lang3.RandomStringUtils;
@@ -15,38 +16,17 @@ import testBase.BaseClass;
 
 import java.time.Duration;
 
-public class TC_001_AccountRegistration {
+public class TC_001_AccountRegistration extends BaseClass {
 
 
-    WebDriver driver = new ChromeDriver();
-    RegisterPage registerPage = new RegisterPage(driver);
-    HomePage homePage = new HomePage(driver);
+    RegisterPage registerPage;
 
-    @BeforeClass
-    void setup() {
-
-//        driver = new ChromeDriver();
-        driver.manage().deleteAllCookies();
-        driver.manage().window().maximize();
-//        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
-        driver.get("https://tutorialsninja.com/demo/index.php?route=common/home");
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(5));
-        wait.until(ExpectedConditions.visibilityOf(homePage.lnkMyAccount));
-
-
-    }
-
-    @AfterClass
-    void tearDown() {
-        driver.quit();
-    }
 
     @Test
     void verifyAccountRegistration() {
-
+        registerPage = new RegisterPage(driver);
         homePage.myAccountNavigation();
         homePage.clickRegisterButton();
-
 
         registerPage.setFirstName(randomString().toUpperCase());
         registerPage.getLastName().sendKeys(randomString().toUpperCase());

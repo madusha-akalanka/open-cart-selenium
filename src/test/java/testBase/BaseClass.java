@@ -7,10 +7,33 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
+import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.Test;
 
 import java.time.Duration;
 
 public class BaseClass {
+
+    protected static WebDriver driver;
+    public static HomePage homePage ;
+
+    @BeforeClass
+    public void setup() {
+        driver = new ChromeDriver();
+        homePage= new HomePage(driver);
+        System.out.println("BaseClass");
+        driver.manage().deleteAllCookies();
+        driver.manage().window().maximize();
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+        driver.get("https://tutorialsninja.com/demo/index.php?route=common/home");
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(5));
+        wait.until(ExpectedConditions.visibilityOf(homePage.lnkMyAccount));
+    }
+
+    @AfterClass
+    public void tearDown() {
+        driver.quit();
+    }
 
 
 }
