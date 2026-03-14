@@ -5,23 +5,43 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.edge.EdgeDriver;
+import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
+import org.testng.annotations.Parameters;
+
 import java.time.Duration;
 
 public class BaseClass {
 
     protected static WebDriver driver;
-    public static HomePage homePage ;
+    public static HomePage homePage;
     public Logger logger;
 
     @BeforeClass
-    public void setup() {
-        logger= LogManager.getLogger(this.getClass());
-        driver = new ChromeDriver();
-        homePage= new HomePage(driver);
+    @Parameters({"os", "browser"})
+    public void setup(String os, String br) {
+        logger = LogManager.getLogger(this.getClass());
+
+        switch (br.toLowerCase()) {
+            case "chrome":
+                driver = new ChromeDriver();
+                break;
+            case "edge":
+                driver = new EdgeDriver();
+                break;
+            case "firefox":
+                driver = new FirefoxDriver();
+                break;
+            default:
+                System.out.println("Invalid Browser Name");
+                return;
+        }
+
+        homePage = new HomePage(driver);
         System.out.println("BaseClass");
         driver.manage().deleteAllCookies();
         driver.manage().window().maximize();
