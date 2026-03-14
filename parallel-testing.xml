@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="Suite" thread-count="5" parallel="tests">
+
+    <test name="chromeTest">
+        <parameter name="os" value="windows"/>
+        <parameter name="browser" value="chrome"/>
+        <classes>
+            <class name="testCases.TC_001_AccountRegistration"/>
+        </classes>
+    </test>
+
+    <test name="edgeTest">
+        <parameter name="os" value="windows"/>
+        <parameter name="browser" value="Edge"/>
+        <classes>
+            <class name="testCases.TC_001_AccountRegistration"/>
+        </classes>
+    </test>
+
+
+</suite>
