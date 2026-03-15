@@ -24,4 +24,8 @@ public class MyAccountPage extends BasePage {
             return false;
         }
     }
+
+    public void clickLogOut(){
+        logOutButton.click();
+    }
 }

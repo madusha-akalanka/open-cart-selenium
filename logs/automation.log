@@ -1,35 +1,26 @@
-2026-03-14 23:19:39 [main] INFO  testCases.TC_001_AccountRegistration - Click on the Privacy Policy Check Box
-2026-03-14 23:19:39 [main] INFO  testCases.TC_001_AccountRegistration - Click on the Confirm Button
-2026-03-14 23:19:40 [main] INFO  testCases.TC_001_AccountRegistration - Validating the Expected Message
-2026-03-14 23:19:40 [main] INFO  testCases.TC_001_AccountRegistration - *******Ending TC_001_AccountRegistration Test *******
-2026-03-15 08:33:31 [main] INFO  testCases.TC_001_AccountRegistration - *******Starting TC_001_AccountRegistration Test *******
-2026-03-15 08:33:31 [main] INFO  testCases.TC_001_AccountRegistration - Click on the My Account Navigation
-2026-03-15 08:33:32 [main] INFO  testCases.TC_001_AccountRegistration - Click on the Register from Drop drown
-2026-03-15 08:33:32 [main] INFO  testCases.TC_001_AccountRegistration - Providing User Details
-2026-03-15 08:33:32 [main] INFO  testCases.TC_001_AccountRegistration - Click on the Privacy Policy Check Box
-2026-03-15 08:33:32 [main] INFO  testCases.TC_001_AccountRegistration - Click on the Confirm Button
-2026-03-15 08:33:34 [main] INFO  testCases.TC_001_AccountRegistration - Validating the Expected Message
-2026-03-15 08:33:34 [main] INFO  testCases.TC_001_AccountRegistration - *******Ending TC_001_AccountRegistration Test *******
-2026-03-15 15:07:09 [main] INFO  testCases.TC_002_LoginTest - *****TC_002_LoginTest start****
-2026-03-15 15:07:09 [main] INFO  testCases.TC_002_LoginTest - Click Login 
-2026-03-15 15:09:33 [main] INFO  testCases.TC_002_LoginTest - *****TC_002_LoginTest start****
-2026-03-15 15:09:33 [main] INFO  testCases.TC_002_LoginTest - Click Login 
-2026-03-15 15:46:40 [main] INFO  testCases.TC_002_LoginTest - *****TC_002_LoginTest start****
-2026-03-15 15:46:40 [main] DEBUG testCases.TC_002_LoginTest - Capturing application debug
-2026-03-15 15:46:41 [main] INFO  testCases.TC_002_LoginTest - Click Login 
-2026-03-15 15:47:29 [main] INFO  testCases.TC_002_LoginTest - *****TC_002_LoginTest start****
-2026-03-15 15:47:29 [main] DEBUG testCases.TC_002_LoginTest - Capturing application debug
-2026-03-15 15:47:29 [main] INFO  testCases.TC_002_LoginTest - Click Login 
-2026-03-15 15:48:08 [main] INFO  testCases.TC_002_LoginTest - *****TC_002_LoginTest start****
-2026-03-15 15:48:08 [main] DEBUG testCases.TC_002_LoginTest - Capturing application debug
-2026-03-15 15:48:08 [main] INFO  testCases.TC_002_LoginTest - Click Login 
-2026-03-15 15:50:42 [main] INFO  testCases.TC_002_LoginTest - *****TC_002_LoginTest start****
-2026-03-15 15:50:42 [main] DEBUG testCases.TC_002_LoginTest - Capturing application debug
-2026-03-15 15:50:42 [main] INFO  testCases.TC_002_LoginTest - Click Login 
-2026-03-15 15:51:12 [main] INFO  testCases.TC_002_LoginTest - *****TC_002_LoginTest start****
-2026-03-15 15:51:12 [main] DEBUG testCases.TC_002_LoginTest - Capturing application debug
-2026-03-15 15:51:12 [main] INFO  testCases.TC_002_LoginTest - Click Login 
-2026-03-15 15:52:19 [main] INFO  testCases.TC_002_LoginTest - *****TC_002_LoginTest start****
-2026-03-15 15:52:19 [main] DEBUG testCases.TC_002_LoginTest - Capturing application debug
-2026-03-15 15:52:20 [main] INFO  testCases.TC_002_LoginTest - Click Login 
-2026-03-15 15:52:21 [main] INFO  testCases.TC_002_LoginTest - *****TC_002_LoginTest Finished****
+2026-03-15 22:10:21 [main] INFO  testCases.TC_003_LoginDDT - send Password
+2026-03-15 22:10:25 [main] INFO  testCases.TC_003_LoginDDT - *****TC_003_LoginDDT End****
+2026-03-15 22:10:25 [main] INFO  testCases.TC_003_LoginDDT - *****TC_003_LoginDDT start****
+2026-03-15 22:10:25 [main] DEBUG testCases.TC_003_LoginDDT - Capturing application debug
+2026-03-15 22:10:25 [main] INFO  testCases.TC_003_LoginDDT - Click Login 
+2026-03-15 22:10:25 [main] INFO  testCases.TC_003_LoginDDT - send userName
+2026-03-15 22:10:26 [main] INFO  testCases.TC_003_LoginDDT - send Password
+2026-03-15 22:10:29 [main] INFO  testCases.TC_003_LoginDDT - *****TC_003_LoginDDT End****
+2026-03-15 22:10:29 [main] INFO  testCases.TC_003_LoginDDT - *****TC_003_LoginDDT start****
+2026-03-15 22:10:29 [main] DEBUG testCases.TC_003_LoginDDT - Capturing application debug
+2026-03-15 22:10:29 [main] INFO  testCases.TC_003_LoginDDT - Click Login 
+2026-03-15 22:10:30 [main] INFO  testCases.TC_003_LoginDDT - send userName
+2026-03-15 22:10:30 [main] INFO  testCases.TC_003_LoginDDT - send Password
+2026-03-15 22:10:40 [main] INFO  testCases.TC_003_LoginDDT - *****TC_003_LoginDDT End****
+2026-03-15 22:10:40 [main] INFO  testCases.TC_003_LoginDDT - *****TC_003_LoginDDT start****
+2026-03-15 22:10:40 [main] DEBUG testCases.TC_003_LoginDDT - Capturing application debug
+2026-03-15 22:10:40 [main] INFO  testCases.TC_003_LoginDDT - Click Login 
+2026-03-15 22:10:41 [main] INFO  testCases.TC_003_LoginDDT - send userName
+2026-03-15 22:10:41 [main] INFO  testCases.TC_003_LoginDDT - send Password
+2026-03-15 22:10:43 [main] INFO  testCases.TC_003_LoginDDT - *****TC_003_LoginDDT End****
+2026-03-15 22:10:43 [main] INFO  testCases.TC_003_LoginDDT - *****TC_003_LoginDDT start****
+2026-03-15 22:10:43 [main] DEBUG testCases.TC_003_LoginDDT - Capturing application debug
+2026-03-15 22:10:43 [main] INFO  testCases.TC_003_LoginDDT - Click Login 
+2026-03-15 22:10:44 [main] INFO  testCases.TC_003_LoginDDT - send userName
+2026-03-15 22:10:44 [main] INFO  testCases.TC_003_LoginDDT - send Password
+2026-03-15 22:10:54 [main] INFO  testCases.TC_003_LoginDDT - *****TC_003_LoginDDT End****
