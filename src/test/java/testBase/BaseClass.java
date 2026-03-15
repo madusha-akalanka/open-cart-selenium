@@ -21,8 +21,8 @@ import java.util.Properties;
 
 public class BaseClass {
 
-    protected static WebDriver driver;
-    public static HomePage homePage;
+    protected  WebDriver driver;
+    public  HomePage homePage;
     public Logger logger;
     public Properties prop;
 

@@ -1,0 +1,33 @@
+package testCases;
+
+import baseObject.LoginPage;
+import baseObject.MyAccountPage;
+import org.testng.Assert;
+import org.testng.annotations.Test;
+import testBase.BaseClass;
+
+public class TC_002_LoginTest extends BaseClass {
+
+    LoginPage loginPage;
+    MyAccountPage myAccountPage;
+
+    @Test
+    public void verifyLogin() {
+        logger.info("*****TC_002_LoginTest start****");
+        logger.debug("Capturing application debug");
+        homePage.myAccountNavigation();
+        logger.info("Click Login ");
+        homePage.clickLoginButton();
+
+        loginPage=new LoginPage(driver);
+        loginPage.getEmailAddress().sendKeys(prop.getProperty("email"));
+        loginPage.getPassword().sendKeys(prop.getProperty("password"));
+        loginPage.clickLogin();
+        myAccountPage=new MyAccountPage(driver);
+        boolean targetPage=myAccountPage.isMyPageExists();
+        Assert.assertTrue(targetPage);
+
+        logger.info("*****TC_002_LoginTest Finished****");
+
+    }
+}

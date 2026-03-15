@@ -10,3 +10,26 @@
 2026-03-15 08:33:32 [main] INFO  testCases.TC_001_AccountRegistration - Click on the Confirm Button
 2026-03-15 08:33:34 [main] INFO  testCases.TC_001_AccountRegistration - Validating the Expected Message
 2026-03-15 08:33:34 [main] INFO  testCases.TC_001_AccountRegistration - *******Ending TC_001_AccountRegistration Test *******
+2026-03-15 15:07:09 [main] INFO  testCases.TC_002_LoginTest - *****TC_002_LoginTest start****
+2026-03-15 15:07:09 [main] INFO  testCases.TC_002_LoginTest - Click Login 
+2026-03-15 15:09:33 [main] INFO  testCases.TC_002_LoginTest - *****TC_002_LoginTest start****
+2026-03-15 15:09:33 [main] INFO  testCases.TC_002_LoginTest - Click Login 
+2026-03-15 15:46:40 [main] INFO  testCases.TC_002_LoginTest - *****TC_002_LoginTest start****
+2026-03-15 15:46:40 [main] DEBUG testCases.TC_002_LoginTest - Capturing application debug
+2026-03-15 15:46:41 [main] INFO  testCases.TC_002_LoginTest - Click Login 
+2026-03-15 15:47:29 [main] INFO  testCases.TC_002_LoginTest - *****TC_002_LoginTest start****
+2026-03-15 15:47:29 [main] DEBUG testCases.TC_002_LoginTest - Capturing application debug
+2026-03-15 15:47:29 [main] INFO  testCases.TC_002_LoginTest - Click Login 
+2026-03-15 15:48:08 [main] INFO  testCases.TC_002_LoginTest - *****TC_002_LoginTest start****
+2026-03-15 15:48:08 [main] DEBUG testCases.TC_002_LoginTest - Capturing application debug
+2026-03-15 15:48:08 [main] INFO  testCases.TC_002_LoginTest - Click Login 
+2026-03-15 15:50:42 [main] INFO  testCases.TC_002_LoginTest - *****TC_002_LoginTest start****
+2026-03-15 15:50:42 [main] DEBUG testCases.TC_002_LoginTest - Capturing application debug
+2026-03-15 15:50:42 [main] INFO  testCases.TC_002_LoginTest - Click Login 
+2026-03-15 15:51:12 [main] INFO  testCases.TC_002_LoginTest - *****TC_002_LoginTest start****
+2026-03-15 15:51:12 [main] DEBUG testCases.TC_002_LoginTest - Capturing application debug
+2026-03-15 15:51:12 [main] INFO  testCases.TC_002_LoginTest - Click Login 
+2026-03-15 15:52:19 [main] INFO  testCases.TC_002_LoginTest - *****TC_002_LoginTest start****
+2026-03-15 15:52:19 [main] DEBUG testCases.TC_002_LoginTest - Capturing application debug
+2026-03-15 15:52:20 [main] INFO  testCases.TC_002_LoginTest - Click Login 
+2026-03-15 15:52:21 [main] INFO  testCases.TC_002_LoginTest - *****TC_002_LoginTest Finished****
