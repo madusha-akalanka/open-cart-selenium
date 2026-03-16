@@ -30,7 +30,7 @@ public class BaseClass {
     @Parameters({"os", "browser"})
     public void setup(String os, String br) throws IOException {
 
-        FileReader file = new FileReader("C:\\Users\\madus\\Desktop\\qa Projects\\code\\projects-selenium-related\\open-cart-practise-project\\open-cart\\src\\test\\resources\\config.properties");
+        FileReader file = new FileReader("src/test/resources/config.properties");
         prop = new Properties();
         prop.load(file);
 
