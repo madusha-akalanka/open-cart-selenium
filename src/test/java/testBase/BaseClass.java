@@ -26,7 +26,7 @@ public class BaseClass {
     public Logger logger;
     public Properties prop;
 
-    @BeforeClass
+    @BeforeClass(groups = {"sanity","master","regression"})
     @Parameters({"os", "browser"})
     public void setup(String os, String br) throws IOException {
 
@@ -62,7 +62,7 @@ public class BaseClass {
         wait.until(ExpectedConditions.visibilityOf(homePage.lnkMyAccount));
     }
 
-    @AfterClass
+    @AfterClass(groups = {"sanity","master","regression"})
     public void tearDown() {
         driver.quit();
     }
