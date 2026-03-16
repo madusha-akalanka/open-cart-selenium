@@ -9,7 +9,8 @@ target/
 .idea/compiler.xml
 .idea/libraries/
 .idea/
-logs-automation-*.log
+logs/
+#logs-automation-*.log
 
 
 

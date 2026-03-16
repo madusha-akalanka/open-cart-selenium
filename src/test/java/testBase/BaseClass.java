@@ -26,11 +26,11 @@ public class BaseClass {
     public Logger logger;
     public Properties prop;
 
-    @BeforeClass
+    @BeforeClass(groups = {"sanity","master","regression"})
     @Parameters({"os", "browser"})
     public void setup(String os, String br) throws IOException {
 
-        FileReader file = new FileReader("C:\\Users\\madus\\Desktop\\qa Projects\\code\\projects-selenium-related\\open-cart-practise-project\\open-cart\\src\\test\\resources\\config.properties");
+        FileReader file = new FileReader("src/test/resources/config.properties");
         prop = new Properties();
         prop.load(file);
 
@@ -62,7 +62,7 @@ public class BaseClass {
         wait.until(ExpectedConditions.visibilityOf(homePage.lnkMyAccount));
     }
 
-    @AfterClass
+    @AfterClass(groups = {"sanity","master","regression"})
     public void tearDown() {
         driver.quit();
     }

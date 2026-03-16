@@ -11,7 +11,7 @@ public class TC_002_LoginTest extends BaseClass {
     LoginPage loginPage;
     MyAccountPage myAccountPage;
 
-    @Test
+    @Test(groups = {"master","sanity"})
     public void verifyLogin() {
         logger.info("*****TC_002_LoginTest start****");
         logger.debug("Capturing application debug");

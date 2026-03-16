@@ -14,7 +14,7 @@ public class TC_001_AccountRegistration extends BaseClass {
     RegisterPage registerPage;
 
 
-    @Test
+    @Test(groups = {"master"})
     void verifyAccountRegistration() {
 
         try {
