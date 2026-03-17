@@ -12,7 +12,7 @@ public class TC_003_LoginDDT extends BaseClass {
     LoginPage loginPage;
     MyAccountPage myAccountPage;
 
-    @Test(dataProvider = "LoginData",dataProviderClass = DataProviders.class,groups = {"datadriven","sanity"})
+    @Test(dataProvider = "LoginData",dataProviderClass = DataProviders.class,groups = {"datadriven"})
     public void verifyLoginDDT(String email, String password, String exp) {
 
         try {

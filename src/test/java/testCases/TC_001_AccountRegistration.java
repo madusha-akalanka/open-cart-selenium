@@ -14,7 +14,7 @@ public class TC_001_AccountRegistration extends BaseClass {
     RegisterPage registerPage;
 
 
-    @Test(groups = {"master"})
+    @Test(groups = {"master","regression","sanity"})
     void verifyAccountRegistration() {
 
         try {
@@ -55,18 +55,5 @@ public class TC_001_AccountRegistration extends BaseClass {
 
     }
 
-    public String randomString() {
-        return RandomStringUtils.randomAlphabetic(5);
 
-    }
-
-    public String randomNumber() {
-        return RandomStringUtils.randomNumeric(10);
-    }
-
-    public String alphaNumeric() {
-        String number = RandomStringUtils.randomNumeric(3);
-        String alphabetics = RandomStringUtils.randomAlphabetic(4);
-        return (alphabetics + number + "@yopmail.com");
-    }
 }
