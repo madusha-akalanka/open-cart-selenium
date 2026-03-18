@@ -11,21 +11,29 @@ public class TC_002_LoginTest extends BaseClass {
     LoginPage loginPage;
     MyAccountPage myAccountPage;
 
-    @Test(groups = {"master","sanity"})
-    public void verifyLogin() {
-        logger.info("*****TC_002_LoginTest start****");
-        logger.debug("Capturing application debug");
-        homePage.myAccountNavigation();
-        logger.info("Click Login ");
-        homePage.clickLoginButton();
+    @Test(groups = {"sanity", "regression"})
+    public void verifyLoginWithValidCredentials() {
+        try {
+            logger.info("*****TC_002_LoginTest start****");
+            logger.debug("Capturing application debug");
+            homePage.myAccountNavigation();
+            logger.info("Click Login ");
+            homePage.clickLoginButton();
 
-        loginPage=new LoginPage(driver);
-        loginPage.getEmailAddress().sendKeys(prop.getProperty("email"));
-        loginPage.getPassword().sendKeys(prop.getProperty("password"));
-        loginPage.clickLogin();
-        myAccountPage=new MyAccountPage(driver);
-        boolean targetPage=myAccountPage.isMyPageExists();
-        Assert.assertTrue(targetPage);
+            loginPage = new LoginPage(driver);
+            loginPage.getEmailAddress().sendKeys(prop.getProperty("email"));
+            loginPage.getPassword().sendKeys(prop.getProperty("password"));
+            loginPage.clickLogin();
+            myAccountPage = new MyAccountPage(driver);
+            boolean targetPage = myAccountPage.isMyPageExists();
+            Assert.assertTrue(targetPage);
+        } catch (Exception e) {
+
+            logger.error("Test Failed");
+            logger.debug("debug Logs");
+            Assert.fail();
+        }
+
 
         logger.info("*****TC_002_LoginTest Finished****");
 

@@ -1,8 +1,12 @@
 package testBase;
 
 import baseObject.HomePage;
+import org.apache.commons.io.FileUtils;
+import org.apache.commons.lang3.RandomStringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.openqa.selenium.OutputType;
+import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.edge.EdgeDriver;
@@ -13,20 +17,22 @@ import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Parameters;
 
-import java.io.FileNotFoundException;
+import java.io.File;
 import java.io.FileReader;
 import java.io.IOException;
+import java.text.SimpleDateFormat;
 import java.time.Duration;
+import java.util.Date;
 import java.util.Properties;
 
 public class BaseClass {
 
-    protected  WebDriver driver;
-    public  HomePage homePage;
+    protected static WebDriver driver;
+    public HomePage homePage;
     public Logger logger;
     public Properties prop;
 
-    @BeforeClass(groups = {"sanity","master","regression"})
+    @BeforeClass(groups = {"sanity", "master", "regression","datadriven"})
     @Parameters({"os", "browser"})
     public void setup(String os, String br) throws IOException {
 
@@ -51,20 +57,55 @@ public class BaseClass {
         }
 
         homePage = new HomePage(driver);
-        System.out.println("BaseClass");
         driver.manage().deleteAllCookies();
         driver.manage().window().maximize();
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
-//        driver.get("https://tutorialsninja.com/demo/index.php?route=common/home");
         System.out.println(prop.getProperty("appURL"));
         driver.get(prop.getProperty("appURL"));
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(5));
         wait.until(ExpectedConditions.visibilityOf(homePage.lnkMyAccount));
     }
 
-    @AfterClass(groups = {"sanity","master","regression"})
+    @AfterClass(groups = {"sanity", "master", "regression","datadriven"})
     public void tearDown() {
         driver.quit();
+    }
+
+
+    public String captureScreenShot(String tname) {
+        String timestamp = new SimpleDateFormat("yyyy-dd-mm_HH-MM-ss").format(new Date());
+        TakesScreenshot screenshot = (TakesScreenshot) driver;
+        File sourceFile = screenshot.getScreenshotAs(OutputType.FILE);
+        String targetFilePath = System.getProperty("user.dir") + "/screenshots/" + tname + "_" + timestamp + ".png";
+        File dir=new File(System.getProperty("user.dir")+"/screenshots");
+        if(!dir.exists()){
+            dir.mkdir();
+        }
+        File targetFile = new File(targetFilePath);
+        sourceFile.renameTo(targetFile);
+
+//        try {
+//            FileUtils.copyFile(sourceFile, targetFile);
+//        } catch (IOException e) {
+//            throw new RuntimeException(e);
+//        }
+        return targetFilePath;
+    }
+
+
+    public String randomString() {
+        return RandomStringUtils.randomAlphabetic(5);
+
+    }
+
+    public String randomNumber() {
+        return RandomStringUtils.randomNumeric(10);
+    }
+
+    public String alphaNumeric() {
+        String number = RandomStringUtils.randomNumeric(3);
+        String alphabetics = RandomStringUtils.randomAlphabetic(4);
+        return (alphabetics + number + "@yopmail.com");
     }
 
 

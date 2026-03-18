@@ -2,13 +2,18 @@
 <!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
 
 <suite name="Master Suite">
+
+    <listeners>
+        <listener class-name="utilities.ExtentReportManager"/>
+    </listeners>
+
     <test name="Test" thread-count="5">
         <parameter name="os" value="windows"/>
         <parameter name="browser" value="chrome"/>
 
         <classes>
-            <!--            <class name="testCases.TC_001_AccountRegistration"></class>-->
-<!--                        <class name="testCases.TC_002_LoginTest"></class>-->
+            <class name="testCases.TC_001_AccountRegistration"></class>
+            <class name="testCases.TC_002_LoginTest"></class>
             <class name="testCases.TC_003_LoginDDT"></class>
         </classes>
 
