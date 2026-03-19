@@ -24,7 +24,7 @@ public class TC_001_AccountRegistration extends BaseClass {
             logger.info("Click on the My Account Navigation");
             homePage.clickRegisterButton();
             logger.info("Click on the Register from Drop drown");
-            registerPage = new RegisterPage(driver);
+            registerPage = new RegisterPage(getDriver());
             logger.info("Providing User Details");
             registerPage.setFirstName(randomString().toUpperCase());
             registerPage.getLastName().sendKeys(randomString().toUpperCase());

@@ -27,10 +27,19 @@ import java.util.Properties;
 
 public class BaseClass {
 
-    protected static WebDriver driver;
+
+    private static ThreadLocal<WebDriver> driver = new ThreadLocal<>();
     public HomePage homePage;
     public Logger logger;
     public Properties prop;
+
+    public static WebDriver getDriver() {
+        return driver.get();
+    }
+
+    public static void setDriver(WebDriver driverInstance) {
+        driver.set(driverInstance);
+    }
 
     @BeforeClass(groups = {"sanity", "master", "regression","datadriven"})
     @Parameters({"os", "browser"})
@@ -43,38 +52,39 @@ public class BaseClass {
         logger = LogManager.getLogger(this.getClass());
         switch (br.toLowerCase()) {
             case "chrome":
-                driver = new ChromeDriver();
+               setDriver(new ChromeDriver());
                 break;
             case "edge":
-                driver = new EdgeDriver();
+                setDriver(new EdgeDriver());
                 break;
             case "firefox":
-                driver = new FirefoxDriver();
+                setDriver(new FirefoxDriver());
                 break;
             default:
                 System.out.println("Invalid Browser Name");
                 return;
         }
 
-        homePage = new HomePage(driver);
-        driver.manage().deleteAllCookies();
-        driver.manage().window().maximize();
-        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+        homePage = new HomePage(getDriver());
+        getDriver().manage().deleteAllCookies();
+        getDriver().manage().window().maximize();
+        getDriver().manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
         System.out.println(prop.getProperty("appURL"));
-        driver.get(prop.getProperty("appURL"));
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(5));
+        getDriver().get(prop.getProperty("appURL"));
+        WebDriverWait wait = new WebDriverWait(getDriver(), Duration.ofSeconds(5));
         wait.until(ExpectedConditions.visibilityOf(homePage.lnkMyAccount));
     }
 
     @AfterClass(groups = {"sanity", "master", "regression","datadriven"})
     public void tearDown() {
-        driver.quit();
+        getDriver().quit();
+        driver.remove();
     }
 
 
     public String captureScreenShot(String tname) {
         String timestamp = new SimpleDateFormat("yyyy-dd-mm_HH-MM-ss").format(new Date());
-        TakesScreenshot screenshot = (TakesScreenshot) driver;
+        TakesScreenshot screenshot = (TakesScreenshot) getDriver();
         File sourceFile = screenshot.getScreenshotAs(OutputType.FILE);
         String targetFilePath = System.getProperty("user.dir") + "/screenshots/" + tname + "_" + timestamp + ".png";
         File dir=new File(System.getProperty("user.dir")+"/screenshots");

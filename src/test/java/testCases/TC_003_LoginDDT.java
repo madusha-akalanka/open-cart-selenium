@@ -22,13 +22,13 @@ public class TC_003_LoginDDT extends BaseClass {
             logger.info("Click Login ");
             homePage.clickLoginButton();
 
-            loginPage = new LoginPage(driver);
+            loginPage = new LoginPage(getDriver());
             logger.info("send userName");
             loginPage.getEmailAddress().sendKeys(email);
             logger.info("send Password");
             loginPage.getPassword().sendKeys(password);
             loginPage.clickLogin();
-            myAccountPage = new MyAccountPage(driver);
+            myAccountPage = new MyAccountPage(getDriver());
             boolean targetPage = myAccountPage.isMyPageExists();
 
             if (exp.equalsIgnoreCase("Valid")) {

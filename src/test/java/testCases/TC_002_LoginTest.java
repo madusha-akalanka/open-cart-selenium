@@ -20,11 +20,11 @@ public class TC_002_LoginTest extends BaseClass {
             logger.info("Click Login ");
             homePage.clickLoginButton();
 
-            loginPage = new LoginPage(driver);
+            loginPage = new LoginPage(getDriver());
             loginPage.getEmailAddress().sendKeys(prop.getProperty("email"));
             loginPage.getPassword().sendKeys(prop.getProperty("password"));
             loginPage.clickLogin();
-            myAccountPage = new MyAccountPage(driver);
+            myAccountPage = new MyAccountPage(getDriver());
             boolean targetPage = myAccountPage.isMyPageExists();
             Assert.assertTrue(targetPage);
         } catch (Exception e) {
